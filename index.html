@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="google" content="notranslate">
-<link rel="icon" href="data:,">
+<link rel="icon" href="logo.jpeg">
 <title translate="no">Procura</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,40 +24,100 @@
 html{scroll-behavior:smooth}
 body{
   margin:0; font-family:"Nunito",system-ui,sans-serif; color:var(--ink);
-  background:
-    radial-gradient(circle at 8% 4%, rgba(37,99,235,.20), transparent 28rem),
-    radial-gradient(circle at 95% 10%, rgba(236,72,153,.18), transparent 26rem),
-    radial-gradient(circle at 85% 92%, rgba(22,163,74,.16), transparent 28rem),
-    var(--bg);
+  background:var(--bg);
   min-height:100svh;
+  position:relative;
+  overflow-x:hidden;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
+
+.bg-lights{
+  position:fixed; inset:-18vmax; z-index:-1; pointer-events:none;
+  filter:blur(70px) saturate(1.25);
+  opacity:.72;
+  animation:bgHue 24s ease-in-out infinite alternate;
+  background:
+    radial-gradient(circle at 10% 18%, rgba(37,99,235,.42), transparent 34rem),
+    radial-gradient(circle at 92% 22%, rgba(236,72,153,.38), transparent 34rem),
+    radial-gradient(circle at 52% 8%, rgba(147,51,234,.26), transparent 38rem),
+    radial-gradient(circle at 82% 88%, rgba(22,163,74,.28), transparent 36rem),
+    radial-gradient(circle at 22% 88%, rgba(8,145,178,.28), transparent 36rem);
+}
+@media (prefers-color-scheme:dark){
+  .bg-lights{opacity:.58;filter:blur(80px) saturate(1.35)}
+}
+@keyframes bgHue{
+  0%   {transform:translate3d(0,0,0) scale(1); filter:blur(70px) hue-rotate(0deg)}
+  50%  {transform:translate3d(-2%,2.5%,0) scale(1.06); filter:blur(76px) hue-rotate(38deg)}
+  100% {transform:translate3d(2.5%,-2%,0) scale(1.03); filter:blur(70px) hue-rotate(-32deg)}
+}
+
 button,input{font:inherit}
 button{cursor:pointer}
-.wrap{width:min(1060px,100% - 32px);margin:0 auto;padding:18px 0 42px}
+.wrap{width:min(1060px,100% - 32px);margin:0 auto;padding:18px 0 42px;position:relative}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-weight:800;font-size:.92rem}
 .top .pill{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 13px;box-shadow:0 6px 18px rgba(30,50,110,.08)}
-.hero{text-align:center;padding:clamp(28px,7vw,64px) 0 8px}
-.brand-lockup{
-  display:inline-flex;align-items:center;justify-content:center;
-  max-width:100%;user-select:none;-webkit-user-select:none;
+.hero{text-align:center;padding:clamp(24px,6vw,56px) 0 8px}
+
+/* Logo harmonisé avec bordures arrondies et fondu doux */
+.brand-logo-wrap{
+  position:relative;
+  width:min(680px, 100%);
+  margin:0 auto;
+  padding:3px;
+  border-radius:34px;
+  background:linear-gradient(135deg, rgba(37,99,235,.65), rgba(147,51,234,.55), rgba(236,72,153,.65));
+  box-shadow:0 22px 54px rgba(37,60,140,.24), 0 0 0 1px rgba(255,255,255,.14) inset;
 }
-#brandCanvas{
-  display:block;
-  width:min(540px,92vw);
-  height:auto;
+.brand-logo-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 5;
+  min-height:112px;
+  max-height:210px;
+  border-radius:31px;
+  overflow:hidden;
+  background:radial-gradient(circle at 68% 50%, #111b3a 0%, #060914 78%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
-.tagline{font-size:clamp(1.05rem,3.4vw,1.35rem);color:var(--muted);font-weight:800;margin:12px auto 0;max-width:34rem}
+.brand-logo-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:74% 52%;
+  transform:scale(1.06);
+  -webkit-mask-image:radial-gradient(ellipse 92% 88% at 52% 50%, #000 72%, rgba(0,0,0,.35) 92%, transparent 100%);
+  mask-image:radial-gradient(ellipse 92% 88% at 52% 50%, #000 72%, rgba(0,0,0,.35) 92%, transparent 100%);
+  user-select:none;
+  -webkit-user-select:none;
+  pointer-events:none;
+}
+.brand-logo-frame::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:31px;
+  pointer-events:none;
+  box-shadow:inset 0 0 28px rgba(8,145,178,.18), inset 0 1px 0 rgba(255,255,255,.22);
+}
+
+.tagline{font-size:clamp(1.05rem,3.4vw,1.35rem);color:var(--muted);font-weight:800;margin:16px auto 0;max-width:34rem}
 .tagline strong{color:var(--ink)}
 .searchbox{
-  margin:30px auto 0;max-width:760px;background:var(--surface);border:2px solid var(--line);
+  margin:28px auto 0;max-width:760px;background:var(--surface);border:2px solid var(--line);
   border-radius:999px;display:flex;align-items:center;gap:6px;padding:7px 7px 7px 20px;
   box-shadow:var(--shadow);transition:border-color .15s, transform .15s;
 }
 .searchbox:focus-within{border-color:var(--blue)}
 .searchbox.shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
-@media (prefers-reduced-motion:reduce){.searchbox.shake{animation:none} html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){
+  .bg-lights{animation:none}
+  .searchbox.shake{animation:none}
+  html{scroll-behavior:auto}
+}
 .searchbox svg{flex:0 0 auto}
 #q{
   flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);
@@ -139,10 +199,14 @@ footer .heart{color:var(--red)}
   .searchbox{padding-left:16px;border-radius:30px;gap:2px}
   .searchbox>svg{display:none}
   .engine{min-height:112px;padding:15px 13px}
+  .brand-logo-wrap{border-radius:26px}
+  .brand-logo-frame{border-radius:23px;aspect-ratio:16 / 6}
+  .brand-logo-frame::after{border-radius:23px}
 }
 </style>
 </head>
 <body>
+<div class="bg-lights" aria-hidden="true"></div>
 <div class="wrap">
   <div class="top">
     <span class="pill" id="greeting">Bonjour !</span>
@@ -150,10 +214,12 @@ footer .heart{color:var(--red)}
   </div>
 
   <header class="hero">
-    <div class="brand-lockup" translate="no" role="img" aria-label="Procura">
-      <canvas id="brandCanvas" width="1080" height="230"></canvas>
+    <div class="brand-logo-wrap" translate="no">
+      <div class="brand-logo-frame">
+        <img src="logo.jpeg" alt="Procura">
+      </div>
     </div>
-    
+    <p class="tagline">Tapez une fois. <strong>Cherchez sur tout le Web.</strong></p>
 
     <form class="searchbox" id="searchForm" autocomplete="off">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m21 21-5.2-5.2"/></svg>
@@ -202,7 +268,7 @@ footer .heart{color:var(--red)}
   </section>
 
   <footer>
-    <span translate="no"></span> <span class="heart"></span> créé par Marcelo<br>
+    <span translate="no">Procura</span> <span class="heart">♥</span> créé par Marcelo<br>
   </footer>
 </div>
 
@@ -210,117 +276,15 @@ footer .heart{color:var(--red)}
 (function(){
   "use strict";
 
-  // Dessine le logo "Procura" (avec la loupe à la place du O) sur canvas pour éviter la traduction Chrome
-  function drawBrandCanvas(){
-    var canvas = document.getElementById("brandCanvas");
-    if(!canvas || !canvas.getContext) return;
-    var ctx = canvas.getContext("2d");
-    var w = canvas.width;
-    var h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
-
-    var fontSize = 156;
-    ctx.font = '800 ' + fontSize + 'px "Baloo 2", cursive, sans-serif';
-    ctx.textBaseline = "middle";
-    ctx.textAlign = "left";
-
-    var y = h * 0.54;
-    var leftLetters = [
-      {ch:"P", color:"#2563eb"},
-      {ch:"r", color:"#ef4444"}
-    ];
-    var rightLetters = [
-      {ch:"c", color:"#16a34a"},
-      {ch:"u", color:"#9333ea"},
-      {ch:"r", color:"#ec4899"},
-      {ch:"a", color:"#2563eb"}
-    ];
-
-    var iconSize = 132;
-    var gap = 14;
-
-    var leftWidth = 0;
-    leftLetters.forEach(function(item){ leftWidth += ctx.measureText(item.ch).width; });
-    var rightWidth = 0;
-    rightLetters.forEach(function(item){ rightWidth += ctx.measureText(item.ch).width; });
-
-    var totalWidth = leftWidth + gap + iconSize + gap + rightWidth;
-    var x = (w - totalWidth) / 2;
-
-    leftLetters.forEach(function(item){
-      ctx.fillStyle = item.color;
-      ctx.fillText(item.ch, x, y);
-      x += ctx.measureText(item.ch).width;
-    });
-
-    x += gap;
-    var iconY = y - iconSize * 0.54;
-    var radius = 38;
-
-    ctx.save();
-    ctx.translate(x + iconSize / 2, iconY + iconSize / 2);
-    ctx.rotate(-0.07);
-    ctx.shadowColor = "rgba(99, 70, 220, 0.35)";
-    ctx.shadowBlur = 24;
-    ctx.shadowOffsetY = 12;
-
-    var grad = ctx.createLinearGradient(-iconSize / 2, -iconSize / 2, iconSize / 2, iconSize / 2);
-    grad.addColorStop(0, "#2563eb");
-    grad.addColorStop(0.55, "#9333ea");
-    grad.addColorStop(1, "#ec4899");
-    ctx.fillStyle = grad;
-
-    ctx.beginPath();
-    var ix = -iconSize / 2, iy = -iconSize / 2, iw = iconSize, ih = iconSize;
-    ctx.moveTo(ix + radius, iy);
-    ctx.lineTo(ix + iw - radius, iy);
-    ctx.quadraticCurveTo(ix + iw, iy, ix + iw, iy + radius);
-    ctx.lineTo(ix + iw, iy + ih - radius);
-    ctx.quadraticCurveTo(ix + iw, iy + ih, ix + iw - radius, iy + ih);
-    ctx.lineTo(ix + radius, iy + ih);
-    ctx.quadraticCurveTo(ix, iy + ih, ix, iy + ih - radius);
-    ctx.lineTo(ix, iy + radius);
-    ctx.quadraticCurveTo(ix, iy, ix + radius, iy);
-    ctx.closePath();
-    ctx.fill();
-
-    // Loupe blanche à l'intérieur
-    ctx.shadowColor = "transparent";
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 11;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.arc(-8, -8, 28, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(14, 14);
-    ctx.lineTo(38, 38);
-    ctx.stroke();
-    ctx.restore();
-
-    x += iconSize + gap;
-
-    rightLetters.forEach(function(item){
-      ctx.fillStyle = item.color;
-      ctx.fillText(item.ch, x, y);
-      x += ctx.measureText(item.ch).width;
-    });
-  }
-
-  if(document.fonts && document.fonts.ready){
-    document.fonts.ready.then(drawBrandCanvas);
-  }
-  drawBrandCanvas();
-
   var CATEGORIES = [
-    {id:"tout",     label:"Tout",       color:"#2563eb"},
-    {id:"videos",   label:"Vidéos",     color:"#ef4444"},
-    {id:"images",   label:"Images",     color:"#ec4899"},
-    {id:"actualites",label:"Actualités",color:"#f59e0b"},
-    {id:"cartes",   label:"Cartes",     color:"#16a34a"},
-    {id:"achats",   label:"Achats",     color:"#9333ea"},
-    {id:"musique",  label:"Musique",    color:"#0891b2"},
-    {id:"recettes", label:"Recettes",   color:"#ea580c"}
+    {id:"tout",      label:"Tout",       color:"#2563eb"},
+    {id:"videos",    label:"Vidéos",     color:"#ef4444"},
+    {id:"images",    label:"Images",     color:"#ec4899"},
+    {id:"actualites",label:"Actualités", color:"#f59e0b"},
+    {id:"cartes",    label:"Cartes",     color:"#16a34a"},
+    {id:"achats",    label:"Achats",     color:"#9333ea"},
+    {id:"musique",   label:"Musique",    color:"#0891b2"},
+    {id:"recettes",  label:"Recettes",   color:"#ea580c"}
   ];
 
   var ENGINES = [
