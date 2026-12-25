@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="google" content="notranslate">
+<link rel="icon" href="data:,">
+<title translate="no">Procura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7ff; --surface:#ffffff; --ink:#17203a; --muted:#5b6785;
+  --line:#dfe6f5; --blue:#2563eb; --red:#ef4444; --yellow:#f59e0b;
+  --green:#16a34a; --purple:#9333ea; --pink:#ec4899; --cyan:#0891b2;
+  --shadow:0 18px 45px rgba(37,60,140,.16);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1022;--surface:#161e38;--ink:#f2f5ff;--muted:#aab6d6;--line:#2a3863;--shadow:0 18px 45px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:"Nunito",system-ui,sans-serif; color:var(--ink);
+  background:
+    radial-gradient(circle at 8% 4%, rgba(37,99,235,.20), transparent 28rem),
+    radial-gradient(circle at 95% 10%, rgba(236,72,153,.18), transparent 26rem),
+    radial-gradient(circle at 85% 92%, rgba(22,163,74,.16), transparent 28rem),
+    var(--bg);
+  min-height:100svh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1060px,100% - 32px);margin:0 auto;padding:18px 0 42px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-weight:800;font-size:.92rem}
+.top .pill{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 13px;box-shadow:0 6px 18px rgba(30,50,110,.08)}
+.hero{text-align:center;padding:clamp(28px,7vw,64px) 0 8px}
+.brand-lockup{
+  display:inline-flex;align-items:center;justify-content:center;
+  max-width:100%;user-select:none;-webkit-user-select:none;
+}
+#brandCanvas{
+  display:block;
+  width:min(540px,92vw);
+  height:auto;
+}
+.tagline{font-size:clamp(1.05rem,3.4vw,1.35rem);color:var(--muted);font-weight:800;margin:12px auto 0;max-width:34rem}
+.tagline strong{color:var(--ink)}
+.searchbox{
+  margin:30px auto 0;max-width:760px;background:var(--surface);border:2px solid var(--line);
+  border-radius:999px;display:flex;align-items:center;gap:6px;padding:7px 7px 7px 20px;
+  box-shadow:var(--shadow);transition:border-color .15s, transform .15s;
+}
+.searchbox:focus-within{border-color:var(--blue)}
+.searchbox.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+@media (prefers-reduced-motion:reduce){.searchbox.shake{animation:none} html{scroll-behavior:auto}}
+.searchbox svg{flex:0 0 auto}
+#q{
+  flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);
+  font-size:1.18rem;font-weight:700;min-height:48px;
+}
+#q::placeholder{color:var(--muted);font-weight:600}
+.icon-btn{
+  flex:0 0 auto;width:48px;height:48px;border:0;border-radius:50%;display:grid;place-items:center;
+  background:transparent;color:var(--muted);
+}
+.icon-btn:hover{background:var(--bg)}
+#micBtn.listening{background:var(--red);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+#clearBtn{display:none}
+.go-btn{
+  flex:0 0 auto;border:0;border-radius:999px;min-height:52px;padding:0 26px;
+  background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;
+  font-weight:900;font-size:1.05rem;box-shadow:0 10px 24px rgba(80,70,220,.35);
+}
+.go-btn:active{transform:scale(.97)}
+.hint{min-height:1.5em;text-align:center;color:var(--muted);font-weight:700;margin:12px 0 0}
+.hint b{color:var(--blue)}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:22px auto 6px;max-width:820px}
+.tab{
+  border:2px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:999px;min-height:44px;padding:9px 17px;font-weight:900;font-size:.98rem;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.tab .dot{width:10px;height:10px;border-radius:50%}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section{margin-top:38px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:15px}
+h2{font-family:"Baloo 2",cursive;font-size:clamp(1.55rem,5vw,2.1rem);margin:0}
+.sec-head p{margin:0;color:var(--muted);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
+.engine{
+  text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:22px;padding:17px 16px;min-height:118px;box-shadow:0 8px 22px rgba(30,50,110,.07);
+  transition:transform .15s,border-color .15s;
+}
+.engine:hover{transform:translateY(-3px);border-color:var(--accent)}
+.engine:active{transform:scale(.98)}
+.avatar{
+  width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;
+  font-family:"Baloo 2",cursive;font-size:1.45rem;font-weight:800;background:var(--accent);
+  margin-bottom:10px;
+}
+.engine strong{display:block;font-size:1.06rem;line-height:1.15}
+.engine .desc{display:block;color:var(--muted);font-weight:700;font-size:.88rem;margin-top:4px;line-height:1.3}
+.all-btn{
+  width:100%;margin-top:14px;border:0;border-radius:22px;min-height:62px;padding:14px 18px;
+  background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));color:#fff;
+  font-weight:900;font-size:1.08rem;box-shadow:0 14px 30px rgba(120,60,220,.30);
+}
+.all-btn small{display:block;font-weight:700;opacity:.88;font-size:.86rem;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+  min-height:44px;padding:10px 16px;font-weight:800;
+}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+@media(min-width:760px){.shortcuts{grid-template-columns:repeat(6,1fr)}}
+.shortcut{
+  text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);
+  border-radius:22px;padding:16px 8px 13px;text-align:center;font-weight:900;font-size:.94rem;
+  min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+}
+.shortcut .avatar{margin:0;width:44px;height:44px;font-size:1.2rem;border-radius:50%}
+#recentSection{display:none}
+footer{text-align:center;color:var(--muted);font-weight:800;margin-top:46px;line-height:1.6}
+footer .heart{color:var(--red)}
+@media(max-width:560px){
+  .top{font-size:.84rem}
+  .go-btn{padding:0 15px;font-size:.98rem}
+  .icon-btn{width:42px;height:42px}
+  #q{font-size:1.02rem}
+  .searchbox{padding-left:16px;border-radius:30px;gap:2px}
+  .searchbox>svg{display:none}
+  .engine{min-height:112px;padding:15px 13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="pill" id="greeting">Bonjour !</span>
+    <span class="pill" id="today"></span>
+  </div>
+
+  <header class="hero">
+    <div class="brand-lockup" translate="no" role="img" aria-label="Procura">
+      <canvas id="brandCanvas" width="1080" height="230"></canvas>
+    </div>
+    
+
+    <form class="searchbox" id="searchForm" autocomplete="off">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m21 21-5.2-5.2"/></svg>
+      <input id="q" type="search" placeholder="Que cherchez-vous ?…" aria-label="Ce que vous voulez rechercher" enterkeyhint="search">
+      <button type="button" class="icon-btn" id="clearBtn" aria-label="Effacer la recherche">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="micBtn" aria-label="Recherche vocale">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </button>
+      <button type="submit" class="go-btn">Rechercher</button>
+    </form>
+    <p class="hint" id="hint">Choisissez un sujet ci-dessous — ou appuyez sur <b>Rechercher</b>.</p>
+
+    <div class="tabs" role="tablist" aria-label="Type de recherche" id="tabs"></div>
+  </header>
+
+  <section aria-labelledby="enginesTitle">
+    <div class="sec-head">
+      <h2 id="enginesTitle">Chercher où ?</h2>
+      <p id="enginesSub">Appuyez sur un bouton pour lancer la recherche.</p>
+    </div>
+    <div class="grid" id="engineGrid"></div>
+    <button class="all-btn" id="allBtn" type="button">
+      Rechercher sur plusieurs moteurs à la fois
+      <small>Ouvre Google, Bing et DuckDuckGo ensemble — autorisez les fenêtres contextuelles si besoin.</small>
+    </button>
+  </section>
+
+  <section id="recentSection" aria-labelledby="recentTitle">
+    <div class="sec-head"><h2 id="recentTitle">Recherches récentes</h2><p>Appuyez pour relancer.</p></div>
+    <div class="chips" id="recentChips"></div>
+  </section>
+
+  <section aria-labelledby="ideasTitle">
+    <div class="sec-head">
+      <h2 id="ideasTitle">En manque d'idée ? Essayez</h2>
+      <p>Un clic et la recherche démarre.</p>
+    </div>
+    <div class="chips" id="ideaChips"></div>
+  </section>
+
+  <section aria-labelledby="shortcutsTitle">
+    <div class="sec-head"><h2 id="shortcutsTitle">Raccourcis rapides</h2><p>Les sites les plus utilisés.</p></div>
+    <div class="shortcuts" id="shortcutGrid"></div>
+  </section>
+
+  <footer>
+    <span translate="no"></span> <span class="heart"></span> créé par Marcelo<br>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // Dessine le logo "Procura" (avec la loupe à la place du O) sur canvas pour éviter la traduction Chrome
+  function drawBrandCanvas(){
+    var canvas = document.getElementById("brandCanvas");
+    if(!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d");
+    var w = canvas.width;
+    var h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    var fontSize = 156;
+    ctx.font = '800 ' + fontSize + 'px "Baloo 2", cursive, sans-serif';
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+
+    var y = h * 0.54;
+    var leftLetters = [
+      {ch:"P", color:"#2563eb"},
+      {ch:"r", color:"#ef4444"}
+    ];
+    var rightLetters = [
+      {ch:"c", color:"#16a34a"},
+      {ch:"u", color:"#9333ea"},
+      {ch:"r", color:"#ec4899"},
+      {ch:"a", color:"#2563eb"}
+    ];
+
+    var iconSize = 132;
+    var gap = 14;
+
+    var leftWidth = 0;
+    leftLetters.forEach(function(item){ leftWidth += ctx.measureText(item.ch).width; });
+    var rightWidth = 0;
+    rightLetters.forEach(function(item){ rightWidth += ctx.measureText(item.ch).width; });
+
+    var totalWidth = leftWidth + gap + iconSize + gap + rightWidth;
+    var x = (w - totalWidth) / 2;
+
+    leftLetters.forEach(function(item){
+      ctx.fillStyle = item.color;
+      ctx.fillText(item.ch, x, y);
+      x += ctx.measureText(item.ch).width;
+    });
+
+    x += gap;
+    var iconY = y - iconSize * 0.54;
+    var radius = 38;
+
+    ctx.save();
+    ctx.translate(x + iconSize / 2, iconY + iconSize / 2);
+    ctx.rotate(-0.07);
+    ctx.shadowColor = "rgba(99, 70, 220, 0.35)";
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 12;
+
+    var grad = ctx.createLinearGradient(-iconSize / 2, -iconSize / 2, iconSize / 2, iconSize / 2);
+    grad.addColorStop(0, "#2563eb");
+    grad.addColorStop(0.55, "#9333ea");
+    grad.addColorStop(1, "#ec4899");
+    ctx.fillStyle = grad;
+
+    ctx.beginPath();
+    var ix = -iconSize / 2, iy = -iconSize / 2, iw = iconSize, ih = iconSize;
+    ctx.moveTo(ix + radius, iy);
+    ctx.lineTo(ix + iw - radius, iy);
+    ctx.quadraticCurveTo(ix + iw, iy, ix + iw, iy + radius);
+    ctx.lineTo(ix + iw, iy + ih - radius);
+    ctx.quadraticCurveTo(ix + iw, iy + ih, ix + iw - radius, iy + ih);
+    ctx.lineTo(ix + radius, iy + ih);
+    ctx.quadraticCurveTo(ix, iy + ih, ix, iy + ih - radius);
+    ctx.lineTo(ix, iy + radius);
+    ctx.quadraticCurveTo(ix, iy, ix + radius, iy);
+    ctx.closePath();
+    ctx.fill();
+
+    // Loupe blanche à l'intérieur
+    ctx.shadowColor = "transparent";
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 11;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.arc(-8, -8, 28, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(14, 14);
+    ctx.lineTo(38, 38);
+    ctx.stroke();
+    ctx.restore();
+
+    x += iconSize + gap;
+
+    rightLetters.forEach(function(item){
+      ctx.fillStyle = item.color;
+      ctx.fillText(item.ch, x, y);
+      x += ctx.measureText(item.ch).width;
+    });
+  }
+
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(drawBrandCanvas);
+  }
+  drawBrandCanvas();
+
+  var CATEGORIES = [
+    {id:"tout",     label:"Tout",       color:"#2563eb"},
+    {id:"videos",   label:"Vidéos",     color:"#ef4444"},
+    {id:"images",   label:"Images",     color:"#ec4899"},
+    {id:"actualites",label:"Actualités",color:"#f59e0b"},
+    {id:"cartes",   label:"Cartes",     color:"#16a34a"},
+    {id:"achats",   label:"Achats",     color:"#9333ea"},
+    {id:"musique",  label:"Musique",    color:"#0891b2"},
+    {id:"recettes", label:"Recettes",   color:"#ea580c"}
+  ];
+
+  var ENGINES = [
+    {name:"Google", letter:"G", color:"#2563eb", desc:"Le moteur le plus utilisé", cats:["tout"],
+     url:function(q){return "https://www.google.com/search?q="+q+"&hl=fr";}},
+    {name:"Bing", letter:"B", color:"#0891b2", desc:"Recherche Microsoft", cats:["tout"],
+     url:function(q){return "https://www.bing.com/search?q="+q+"&setlang=fr";}},
+    {name:"DuckDuckGo", letter:"D", color:"#de5833", desc:"Sans suivi publicitaire", cats:["tout"],
+     url:function(q){return "https://duckduckgo.com/?q="+q+"&kl=fr-fr";}},
+    {name:"Brave", letter:"B", color:"#fb542b", desc:"Rapide et confidentiel", cats:["tout"],
+     url:function(q){return "https://search.brave.com/search?q="+q;}},
+    {name:"Ecosia", letter:"E", color:"#16a34a", desc:"Plante des arbres en cherchant", cats:["tout"],
+     url:function(q){return "https://www.ecosia.org/search?q="+q;}},
+    {name:"Yahoo", letter:"Y", color:"#7c3aed", desc:"Recherche et actualités", cats:["tout","actualites"],
+     url:function(q){return "https://fr.search.yahoo.com/search?p="+q;}},
+    {name:"Wikipédia", letter:"W", color:"#475569", desc:"Pour tout apprendre", cats:["tout"],
+     url:function(q){return "https://fr.wikipedia.org/w/index.php?search="+q;}},
+    {name:"YouTube", letter:"▶", color:"#ef4444", desc:"Vidéos de tous genres", cats:["videos","musique"],
+     url:function(q){return "https://www.youtube.com/results?search_query="+q;}},
+    {name:"Google Vidéos", letter:"V", color:"#dc2626", desc:"Vidéos sur tout le Web", cats:["videos"],
+     url:function(q){return "https://www.google.com/search?tbm=vid&q="+q+"&hl=fr";}},
+    {name:"Google Images", letter:"I", color:"#ec4899", desc:"Photos et illustrations", cats:["images"],
+     url:function(q){return "https://www.google.com/search?tbm=isch&q="+q+"&hl=fr";}},
+    {name:"Bing Images", letter:"I", color:"#0891b2", desc:"Images avec filtres", cats:["images"],
+     url:function(q){return "https://www.bing.com/images/search?q="+q;}},
+    {name:"Google Actualités", letter:"N", color:"#f59e0b", desc:"Ce qui se passe maintenant", cats:["actualites"],
+     url:function(q){return "https://news.google.com/search?q="+q+"&hl=fr&gl=FR&ceid=FR:fr";}},
+    {name:"Google Maps", letter:"M", color:"#16a34a", desc:"Lieux, itinéraires et adresses", cats:["cartes"],
+     url:function(q){return "https://www.google.com/maps/search/"+q;}},
+    {name:"OpenStreetMap", letter:"O", color:"#65a30d", desc:"Carte libre du monde", cats:["cartes"],
+     url:function(q){return "https://www.openstreetmap.org/search?query="+q;}},
+    {name:"Google Shopping", letter:"C", color:"#9333ea", desc:"Comparer les prix", cats:["achats"],
+     url:function(q){return "https://www.google.com/search?tbm=shop&q="+q+"&hl=fr";}},
+    {name:"Amazon", letter:"a", color:"#f59e0b", desc:"Acheter en ligne", cats:["achats"],
+     url:function(q){return "https://www.amazon.fr/s?k="+q;}},
+    {name:"Spotify", letter:"S", color:"#1db954", desc:"Musique et podcasts", cats:["musique"],
+     url:function(q){return "https://open.spotify.com/search/"+q;}},
+    {name:"Recettes Google", letter:"R", color:"#ea580c", desc:"Recettes étape par étape", cats:["recettes"],
+     url:function(q){return "https://www.google.com/search?q="+encodeURIComponent("recette ")+q+"&hl=fr";}},
+    {name:"Marmiton", letter:"M", color:"#dc2626", desc:"Recettes de cuisine", cats:["recettes"],
+     url:function(q){return "https://www.marmiton.org/recettes/recherche.aspx?aqt="+q;}},
+    {name:"Traducteur", letter:"文", color:"#2563eb", desc:"Traduire votre recherche", cats:["tout"],
+     url:function(q){return "https://translate.google.com/?sl=auto&tl=fr&text="+q+"&op=translate";}}
+  ];
+
+  var IDEAS = [
+    "météo à Paris aujourd'hui","actualités en France","recette gâteau au chocolat",
+    "comment faire du pain maison","meilleur film à voir ce soir","cours de l'euro aujourd'hui",
+    "musique française années 90","entretenir plantes d'intérieur","idées week-end pas cher",
+    "résultats football hier","histoire de Paris","bons restaurants à proximité"
+  ];
+
+  var SHORTCUTS = [
+    {name:"YouTube", letter:"▶", color:"#ef4444", url:"https://www.youtube.com"},
+    {name:"Cartes", letter:"M", color:"#16a34a", url:"https://www.google.com/maps"},
+    {name:"Actualités", letter:"N", color:"#f59e0b", url:"https://news.google.com/?hl=fr&gl=FR&ceid=FR:fr"},
+    {name:"Wikipédia", letter:"W", color:"#475569", url:"https://fr.wikipedia.org"},
+    {name:"Traducteur", letter:"文", color:"#2563eb", url:"https://translate.google.com"},
+    {name:"Météo", letter:"☀", color:"#0891b2", url:"https://www.google.com/search?q=meteo+aujourd+hui&hl=fr"}
+  ];
+
+  var input = document.getElementById("q");
+  var hint = document.getElementById("hint");
+  var form = document.getElementById("searchForm");
+  var clearBtn = document.getElementById("clearBtn");
+  var currentCat = "tout";
+  var recents = [];
+
+  var now = new Date();
+  var h = now.getHours();
+  document.getElementById("greeting").textContent =
+    (h < 6 ? "Bonne nuit !" : h < 12 ? "Bonjour !" : h < 18 ? "Bon après-midi !" : "Bonsoir !");
+  document.getElementById("today").textContent =
+    now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+
+  function query(){ return input.value.trim(); }
+
+  function needQuery(){
+    form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
+    hint.innerHTML = "Écrivez d'abord <b>ce que vous cherchez</b> — ou touchez une idée.";
+    input.focus();
+  }
+
+  function remember(q){
+    recents = [q].concat(recents.filter(function(r){return r.toLowerCase()!==q.toLowerCase();})).slice(0,8);
+    var sec = document.getElementById("recentSection");
+    var box = document.getElementById("recentChips");
+    box.innerHTML = "";
+    recents.forEach(function(r){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = "↺ " + r;
+      b.addEventListener("click", function(){ input.value = r; syncClear(); runPrimary(); });
+      box.appendChild(b);
+    });
+    sec.style.display = recents.length ? "block" : "none";
+  }
+
+  function openSearch(engine, q){
+    remember(q);
+    hint.innerHTML = "Recherche de <b>« " + q.replace(/</g,"&lt;") + " »</b> sur " + engine.name + "…";
+    window.open(engine.url(encodeURIComponent(q)), "_blank", "noopener");
+  }
+
+  function enginesFor(cat){
+    var list = ENGINES.filter(function(e){ return e.cats.indexOf(cat) !== -1; });
+    return list.length ? list : ENGINES.filter(function(e){ return e.cats.indexOf("tout") !== -1; });
+  }
+
+  function renderEngines(){
+    var grid = document.getElementById("engineGrid");
+    grid.innerHTML = "";
+    enginesFor(currentCat).forEach(function(e){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "engine";
+      b.style.setProperty("--accent", e.color);
+      b.innerHTML = '<span class="avatar" style="background:'+e.color+'">'+e.letter+'</span>' +
+                    '<strong>'+e.name+'</strong><span class="desc">'+e.desc+'</span>';
+      b.addEventListener("click", function(){
+        var q = query(); if(!q){ needQuery(); return; }
+        openSearch(e, q);
+      });
+      grid.appendChild(b);
+    });
+    var cat = CATEGORIES.filter(function(c){return c.id===currentCat;})[0];
+    document.getElementById("enginesSub").textContent =
+      currentCat === "tout"
+        ? "Appuyez sur un bouton pour lancer la recherche."
+        : "Les meilleurs moteurs pour « " + cat.label.toLowerCase() + " ».";
+  }
+
+  var tabsBox = document.getElementById("tabs");
+  CATEGORIES.forEach(function(c){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tab"; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", c.id === currentCat ? "true" : "false");
+    b.innerHTML = '<span class="dot" style="background:'+c.color+'"></span>' + c.label;
+    b.addEventListener("click", function(){
+      currentCat = c.id;
+      Array.prototype.forEach.call(tabsBox.children, function(t){ t.setAttribute("aria-selected","false"); });
+      b.setAttribute("aria-selected","true");
+      renderEngines();
+      var q = query();
+      hint.innerHTML = q
+        ? "Prêt : choisissez un moteur pour <b>« "+q.replace(/</g,"&lt;")+" »</b> en "+c.label+"."
+        : "Catégorie active : <b>"+c.label+"</b>. Saisissez un mot et validez.";
+    });
+    tabsBox.appendChild(b);
+  });
+
+  function runPrimary(){
+    var q = query(); if(!q){ needQuery(); return; }
+    openSearch(enginesFor(currentCat)[0], q);
+  }
+  form.addEventListener("submit", function(ev){ ev.preventDefault(); runPrimary(); });
+
+  document.getElementById("allBtn").addEventListener("click", function(){
+    var q = query(); if(!q){ needQuery(); return; }
+    remember(q);
+    hint.innerHTML = "Ouverture de <b>« "+q.replace(/</g,"&lt;")+" »</b> sur Google, Bing et DuckDuckGo…";
+    ["Google","Bing","DuckDuckGo"].forEach(function(name){
+      var e = ENGINES.filter(function(x){return x.name===name;})[0];
+      window.open(e.url(encodeURIComponent(q)), "_blank", "noopener");
+    });
+  });
+
+  var ideaBox = document.getElementById("ideaChips");
+  IDEAS.forEach(function(idea){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = idea;
+    b.addEventListener("click", function(){
+      input.value = idea; syncClear();
+      window.scrollTo({top:0, behavior:"smooth"});
+      runPrimary();
+    });
+    ideaBox.appendChild(b);
+  });
+
+  var scBox = document.getElementById("shortcutGrid");
+  SHORTCUTS.forEach(function(s){
+    var a = document.createElement("a");
+    a.className = "shortcut"; a.href = s.url; a.target = "_blank"; a.rel = "noopener";
+    a.innerHTML = '<span class="avatar" style="background:'+s.color+'">'+s.letter+'</span>' + s.name;
+    scBox.appendChild(a);
+  });
+
+  function syncClear(){ clearBtn.style.display = input.value ? "grid" : "none"; }
+  input.addEventListener("input", syncClear);
+  clearBtn.addEventListener("click", function(){ input.value=""; syncClear(); input.focus(); });
+
+  var micBtn = document.getElementById("micBtn");
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){
+    micBtn.style.display = "none";
+  } else {
+    micBtn.addEventListener("click", function(){
+      var rec = new SR();
+      rec.lang = "fr-FR"; rec.interimResults = false;
+      micBtn.classList.add("listening");
+      hint.innerHTML = "<b>Parlez…</b> je vous écoute.";
+      rec.onresult = function(ev){
+        input.value = ev.results[0][0].transcript;
+        syncClear(); runPrimary();
+      };
+      rec.onerror = function(){ hint.textContent = "Impossible d'entendre. Essayez d'écrire."; };
+      rec.onend = function(){ micBtn.classList.remove("listening"); };
+      try{ rec.start(); }catch(e){ micBtn.classList.remove("listening"); }
+    });
+  }
+
+  renderEngines();
+  if(window.matchMedia && window.matchMedia("(min-width:760px)").matches) input.focus();
+})();
+</script>
+</body>
+</html>
