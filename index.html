@@ -32,24 +32,24 @@ body{
 }
 
 .bg-lights{
-  position:fixed; inset:-18vmax; z-index:-1; pointer-events:none;
-  filter:blur(70px) saturate(1.25);
-  opacity:.72;
-  animation:bgHue 24s ease-in-out infinite alternate;
+  position:fixed; inset:-20vmax; z-index:-1; pointer-events:none;
+  filter:blur(74px) saturate(1.35);
+  opacity:.78;
+  animation:bgHue 22s ease-in-out infinite alternate;
   background:
-    radial-gradient(circle at 10% 18%, rgba(37,99,235,.42), transparent 34rem),
-    radial-gradient(circle at 92% 22%, rgba(236,72,153,.38), transparent 34rem),
-    radial-gradient(circle at 52% 8%, rgba(147,51,234,.26), transparent 38rem),
-    radial-gradient(circle at 82% 88%, rgba(22,163,74,.28), transparent 36rem),
-    radial-gradient(circle at 22% 88%, rgba(8,145,178,.28), transparent 36rem);
+    radial-gradient(circle at 8% 22%, rgba(37,99,235,.50), transparent 36rem),
+    radial-gradient(circle at 92% 24%, rgba(236,72,153,.46), transparent 36rem),
+    radial-gradient(circle at 50% 6%, rgba(147,51,234,.30), transparent 40rem),
+    radial-gradient(circle at 84% 90%, rgba(22,163,74,.32), transparent 38rem),
+    radial-gradient(circle at 18% 90%, rgba(8,145,178,.34), transparent 38rem);
 }
 @media (prefers-color-scheme:dark){
-  .bg-lights{opacity:.58;filter:blur(80px) saturate(1.35)}
+  .bg-lights{opacity:.66;filter:blur(84px) saturate(1.45)}
 }
 @keyframes bgHue{
-  0%   {transform:translate3d(0,0,0) scale(1); filter:blur(70px) hue-rotate(0deg)}
-  50%  {transform:translate3d(-2%,2.5%,0) scale(1.06); filter:blur(76px) hue-rotate(38deg)}
-  100% {transform:translate3d(2.5%,-2%,0) scale(1.03); filter:blur(70px) hue-rotate(-32deg)}
+  0%   {transform:translate3d(0,0,0) scale(1); filter:blur(74px) hue-rotate(0deg)}
+  50%  {transform:translate3d(-2.5%,2.5%,0) scale(1.07); filter:blur(80px) hue-rotate(48deg)}
+  100% {transform:translate3d(2.5%,-2%,0) scale(1.04); filter:blur(74px) hue-rotate(-42deg)}
 }
 
 button,input{font:inherit}
@@ -59,7 +59,6 @@ button{cursor:pointer}
 .top .pill{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 13px;box-shadow:0 6px 18px rgba(30,50,110,.08)}
 .hero{text-align:center;padding:clamp(24px,6vw,56px) 0 8px}
 
-/* Logo harmonisé avec bordures arrondies et fondu doux */
 .brand-logo-wrap{
   position:relative;
   width:min(680px, 100%);
