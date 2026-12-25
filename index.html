@@ -225,10 +225,10 @@ footer .heart{color:var(--red)}
   <header class="hero">
     <div class="brand-logo-wrap" translate="no">
       <div class="brand-logo-frame">
-        <img src="logo.jpeg" alt="Procura">
+        <img src="logo2.jpeg" alt="Procura">
       </div>
     </div>
-    
+  
 
     <form class="searchbox" id="searchForm" autocomplete="off">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m21 21-5.2-5.2"/></svg>
@@ -246,10 +246,38 @@ footer .heart{color:var(--red)}
     <div class="tabs" role="tablist" aria-label="Type de recherche" id="tabs"></div>
   </header>
 
- 
+  <section aria-labelledby="enginesTitle">
+    <div class="sec-head">
+      <h2 id="enginesTitle">Chercher où ?</h2>
+      <p id="enginesSub">Appuyez sur un bouton pour lancer la recherche.</p>
+    </div>
+    <div class="grid" id="engineGrid"></div>
+    <button class="all-btn" id="allBtn" type="button">
+      Rechercher sur plusieurs moteurs à la fois
+      <small>Ouvre Google, Bing et DuckDuckGo ensemble — autorisez les fenêtres contextuelles si besoin.</small>
+    </button>
+  </section>
+
+  <section id="recentSection" aria-labelledby="recentTitle">
+    <div class="sec-head"><h2 id="recentTitle">Recherches récentes</h2><p>Appuyez pour relancer.</p></div>
+    <div class="chips" id="recentChips"></div>
+  </section>
+
+  <section aria-labelledby="ideasTitle">
+    <div class="sec-head">
+      <h2 id="ideasTitle">En manque d'idée ? Essayez</h2>
+      <p>Un clic et la recherche démarre.</p>
+    </div>
+    <div class="chips" id="ideaChips"></div>
+  </section>
+
+  <section aria-labelledby="shortcutsTitle">
+    <div class="sec-head"><h2 id="shortcutsTitle">Raccourcis rapides</h2><p>Les sites les plus utilisés.</p></div>
+    <div class="shortcuts" id="shortcutGrid"></div>
+  </section>
 
   <footer>
-    <span translate="no"></span> <span class="heart"></span> créé par Marcelo<br>
+    <span translate="no">Procura</span> <span class="heart">♥</span> créé par Marcelo<br>
   </footer>
 </div>
 
