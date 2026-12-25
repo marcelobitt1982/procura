@@ -12,13 +12,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f7ff; --surface:#ffffff; --ink:#17203a; --muted:#5b6785;
-  --line:#dfe6f5; --blue:#2563eb; --red:#ef4444; --yellow:#f59e0b;
-  --green:#16a34a; --purple:#9333ea; --pink:#ec4899; --cyan:#0891b2;
-  --shadow:0 18px 45px rgba(37,60,140,.16);
+  --bg:#eef3fb; --surface:#ffffff; --ink:#132038; --muted:#536685;
+  --line:#d4dfef; --blue:#1d4ed8; --blue-2:#2563eb; --sky:#0ea5e9;
+  --red:#dc2626; --yellow:#d97706; --green:#15803d; --slate:#334155; --cyan:#0284c7;
+  --shadow:0 18px 42px rgba(15,35,85,.12);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0b1022;--surface:#161e38;--ink:#f2f5ff;--muted:#aab6d6;--line:#2a3863;--shadow:0 18px 45px rgba(0,0,0,.45)}
+  :root{--bg:#091120;--surface:#101c33;--ink:#eef4ff;--muted:#9cb0cf;--line:#223558;--shadow:0 18px 42px rgba(0,0,0,.45)}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -31,42 +31,52 @@ body{
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
 
+/* Fond bleu subtil et animé (sans rose ni violet) */
 .bg-lights{
-  position:fixed; inset:-20vmax; z-index:-1; pointer-events:none;
-  filter:blur(74px) saturate(1.35);
-  opacity:.78;
-  animation:bgHue 22s ease-in-out infinite alternate;
+  position:fixed; inset:-18vmax; z-index:-1; pointer-events:none;
+  filter:blur(76px) saturate(1.15);
+  opacity:.72;
+  animation:bgBlueShift 26s ease-in-out infinite alternate;
   background:
-    radial-gradient(circle at 8% 22%, rgba(37,99,235,.50), transparent 36rem),
-    radial-gradient(circle at 92% 24%, rgba(236,72,153,.46), transparent 36rem),
-    radial-gradient(circle at 50% 6%, rgba(147,51,234,.30), transparent 40rem),
-    radial-gradient(circle at 84% 90%, rgba(22,163,74,.32), transparent 38rem),
-    radial-gradient(circle at 18% 90%, rgba(8,145,178,.34), transparent 38rem);
+    radial-gradient(circle at 12% 18%, rgba(29,78,216,.34), transparent 36rem),
+    radial-gradient(circle at 88% 20%, rgba(14,165,233,.28), transparent 36rem),
+    radial-gradient(circle at 50% 6%,  rgba(37,99,235,.22), transparent 42rem),
+    radial-gradient(circle at 80% 90%, rgba(2,132,199,.24), transparent 38rem),
+    radial-gradient(circle at 20% 88%, rgba(30,64,175,.24), transparent 38rem);
 }
 @media (prefers-color-scheme:dark){
-  .bg-lights{opacity:.66;filter:blur(84px) saturate(1.45)}
+  .bg-lights{
+    opacity:.62;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(37,99,235,.36), transparent 36rem),
+      radial-gradient(circle at 88% 20%, rgba(14,165,233,.26), transparent 36rem),
+      radial-gradient(circle at 50% 6%,  rgba(29,78,216,.24), transparent 42rem),
+      radial-gradient(circle at 80% 90%, rgba(3,105,161,.25), transparent 38rem),
+      radial-gradient(circle at 20% 88%, rgba(15,23,42,.45), transparent 38rem);
+  }
 }
-@keyframes bgHue{
-  0%   {transform:translate3d(0,0,0) scale(1); filter:blur(74px) hue-rotate(0deg)}
-  50%  {transform:translate3d(-2.5%,2.5%,0) scale(1.07); filter:blur(80px) hue-rotate(48deg)}
-  100% {transform:translate3d(2.5%,-2%,0) scale(1.04); filter:blur(74px) hue-rotate(-42deg)}
+@keyframes bgBlueShift{
+  0%   {transform:translate3d(0,0,0) scale(1)}
+  50%  {transform:translate3d(-2%,2%,0) scale(1.05)}
+  100% {transform:translate3d(2%,-2%,0) scale(1.02)}
 }
 
 button,input{font:inherit}
 button{cursor:pointer}
 .wrap{width:min(1060px,100% - 32px);margin:0 auto;padding:18px 0 42px;position:relative}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-weight:800;font-size:.92rem}
-.top .pill{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 13px;box-shadow:0 6px 18px rgba(30,50,110,.08)}
+.top .pill{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 13px;box-shadow:0 6px 18px rgba(15,35,85,.07)}
 .hero{text-align:center;padding:clamp(24px,6vw,56px) 0 8px}
 
+/* Logo harmonisé bleu sobre avec bordures arrondies */
 .brand-logo-wrap{
   position:relative;
   width:min(680px, 100%);
   margin:0 auto;
-  padding:3px;
+  padding:2px;
   border-radius:34px;
-  background:linear-gradient(135deg, rgba(37,99,235,.65), rgba(147,51,234,.55), rgba(236,72,153,.65));
-  box-shadow:0 22px 54px rgba(37,60,140,.24), 0 0 0 1px rgba(255,255,255,.14) inset;
+  background:linear-gradient(135deg, rgba(37,99,235,.55), rgba(14,165,233,.45));
+  box-shadow:0 20px 48px rgba(15,35,85,.22), 0 0 0 1px rgba(255,255,255,.12) inset;
 }
 .brand-logo-frame{
   position:relative;
@@ -74,9 +84,9 @@ button{cursor:pointer}
   aspect-ratio:16 / 5;
   min-height:112px;
   max-height:210px;
-  border-radius:31px;
+  border-radius:32px;
   overflow:hidden;
-  background:radial-gradient(circle at 68% 50%, #111b3a 0%, #060914 78%);
+  background:radial-gradient(circle at 68% 50%, #0f2042 0%, #050a14 82%);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -97,9 +107,9 @@ button{cursor:pointer}
   content:"";
   position:absolute;
   inset:0;
-  border-radius:31px;
+  border-radius:32px;
   pointer-events:none;
-  box-shadow:inset 0 0 28px rgba(8,145,178,.18), inset 0 1px 0 rgba(255,255,255,.22);
+  box-shadow:inset 0 0 28px rgba(14,165,233,.16), inset 0 1px 0 rgba(255,255,255,.20);
 }
 
 .tagline{font-size:clamp(1.05rem,3.4vw,1.35rem);color:var(--muted);font-weight:800;margin:16px auto 0;max-width:34rem}
@@ -109,7 +119,7 @@ button{cursor:pointer}
   border-radius:999px;display:flex;align-items:center;gap:6px;padding:7px 7px 7px 20px;
   box-shadow:var(--shadow);transition:border-color .15s, transform .15s;
 }
-.searchbox:focus-within{border-color:var(--blue)}
+.searchbox:focus-within{border-color:var(--blue-2)}
 .searchbox.shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
 @media (prefers-reduced-motion:reduce){
@@ -133,12 +143,12 @@ button{cursor:pointer}
 #clearBtn{display:none}
 .go-btn{
   flex:0 0 auto;border:0;border-radius:999px;min-height:52px;padding:0 26px;
-  background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;
-  font-weight:900;font-size:1.05rem;box-shadow:0 10px 24px rgba(80,70,220,.35);
+  background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff;
+  font-weight:900;font-size:1.05rem;box-shadow:0 10px 24px rgba(29,78,216,.28);
 }
 .go-btn:active{transform:scale(.97)}
 .hint{min-height:1.5em;text-align:center;color:var(--muted);font-weight:700;margin:12px 0 0}
-.hint b{color:var(--blue)}
+.hint b{color:var(--blue-2)}
 .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:22px auto 6px;max-width:820px}
 .tab{
   border:2px solid var(--line);background:var(--surface);color:var(--ink);
@@ -146,7 +156,7 @@ button{cursor:pointer}
   display:inline-flex;align-items:center;gap:7px;
 }
 .tab .dot{width:10px;height:10px;border-radius:50%}
-.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
 section{margin-top:38px}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:15px}
 h2{font-family:"Baloo 2",cursive;font-size:clamp(1.55rem,5vw,2.1rem);margin:0}
@@ -155,7 +165,7 @@ h2{font-family:"Baloo 2",cursive;font-size:clamp(1.55rem,5vw,2.1rem);margin:0}
 @media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}}
 .engine{
   text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);
-  border-radius:22px;padding:17px 16px;min-height:118px;box-shadow:0 8px 22px rgba(30,50,110,.07);
+  border-radius:22px;padding:17px 16px;min-height:118px;box-shadow:0 8px 22px rgba(15,35,85,.06);
   transition:transform .15s,border-color .15s;
 }
 .engine:hover{transform:translateY(-3px);border-color:var(--accent)}
@@ -169,16 +179,16 @@ h2{font-family:"Baloo 2",cursive;font-size:clamp(1.55rem,5vw,2.1rem);margin:0}
 .engine .desc{display:block;color:var(--muted);font-weight:700;font-size:.88rem;margin-top:4px;line-height:1.3}
 .all-btn{
   width:100%;margin-top:14px;border:0;border-radius:22px;min-height:62px;padding:14px 18px;
-  background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));color:#fff;
-  font-weight:900;font-size:1.08rem;box-shadow:0 14px 30px rgba(120,60,220,.30);
+  background:linear-gradient(90deg,var(--blue),var(--blue-2),var(--sky));color:#fff;
+  font-weight:900;font-size:1.08rem;box-shadow:0 14px 30px rgba(29,78,216,.26);
 }
-.all-btn small{display:block;font-weight:700;opacity:.88;font-size:.86rem;margin-top:2px}
+.all-btn small{display:block;font-weight:700;opacity:.9;font-size:.86rem;margin-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:9px}
 .chip{
   border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
   min-height:44px;padding:10px 16px;font-weight:800;
 }
-.chip:hover{border-color:var(--blue);color:var(--blue)}
+.chip:hover{border-color:var(--blue-2);color:var(--blue-2)}
 .shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
 @media(min-width:760px){.shortcuts{grid-template-columns:repeat(6,1fr)}}
 .shortcut{
@@ -199,8 +209,8 @@ footer .heart{color:var(--red)}
   .searchbox>svg{display:none}
   .engine{min-height:112px;padding:15px 13px}
   .brand-logo-wrap{border-radius:26px}
-  .brand-logo-frame{border-radius:23px;aspect-ratio:16 / 6}
-  .brand-logo-frame::after{border-radius:23px}
+  .brand-logo-frame{border-radius:24px;aspect-ratio:16 / 6}
+  .brand-logo-frame::after{border-radius:24px}
 }
 </style>
 </head>
@@ -276,54 +286,54 @@ footer .heart{color:var(--red)}
   "use strict";
 
   var CATEGORIES = [
-    {id:"tout",      label:"Tout",       color:"#2563eb"},
-    {id:"videos",    label:"Vidéos",     color:"#ef4444"},
-    {id:"images",    label:"Images",     color:"#ec4899"},
-    {id:"actualites",label:"Actualités", color:"#f59e0b"},
-    {id:"cartes",    label:"Cartes",     color:"#16a34a"},
-    {id:"achats",    label:"Achats",     color:"#9333ea"},
-    {id:"musique",   label:"Musique",    color:"#0891b2"},
-    {id:"recettes",  label:"Recettes",   color:"#ea580c"}
+    {id:"tout",      label:"Tout",       color:"#1d4ed8"},
+    {id:"videos",    label:"Vidéos",     color:"#dc2626"},
+    {id:"images",    label:"Images",     color:"#0284c7"},
+    {id:"actualites",label:"Actualités", color:"#d97706"},
+    {id:"cartes",    label:"Cartes",     color:"#15803d"},
+    {id:"achats",    label:"Achats",     color:"#2563eb"},
+    {id:"musique",   label:"Musique",    color:"#0ea5e9"},
+    {id:"recettes",  label:"Recettes",   color:"#334155"}
   ];
 
   var ENGINES = [
-    {name:"Google", letter:"G", color:"#2563eb", desc:"Le moteur le plus utilisé", cats:["tout"],
+    {name:"Google", letter:"G", color:"#1d4ed8", desc:"Le moteur le plus utilisé", cats:["tout"],
      url:function(q){return "https://www.google.com/search?q="+q+"&hl=fr";}},
-    {name:"Bing", letter:"B", color:"#0891b2", desc:"Recherche Microsoft", cats:["tout"],
+    {name:"Bing", letter:"B", color:"#0284c7", desc:"Recherche Microsoft", cats:["tout"],
      url:function(q){return "https://www.bing.com/search?q="+q+"&setlang=fr";}},
-    {name:"DuckDuckGo", letter:"D", color:"#de5833", desc:"Sans suivi publicitaire", cats:["tout"],
+    {name:"DuckDuckGo", letter:"D", color:"#334155", desc:"Sans suivi publicitaire", cats:["tout"],
      url:function(q){return "https://duckduckgo.com/?q="+q+"&kl=fr-fr";}},
-    {name:"Brave", letter:"B", color:"#fb542b", desc:"Rapide et confidentiel", cats:["tout"],
+    {name:"Brave", letter:"B", color:"#0f172a", desc:"Rapide et confidentiel", cats:["tout"],
      url:function(q){return "https://search.brave.com/search?q="+q;}},
-    {name:"Ecosia", letter:"E", color:"#16a34a", desc:"Plante des arbres en cherchant", cats:["tout"],
+    {name:"Ecosia", letter:"E", color:"#15803d", desc:"Plante des arbres en cherchant", cats:["tout"],
      url:function(q){return "https://www.ecosia.org/search?q="+q;}},
-    {name:"Yahoo", letter:"Y", color:"#7c3aed", desc:"Recherche et actualités", cats:["tout","actualites"],
+    {name:"Yahoo", letter:"Y", color:"#1e40af", desc:"Recherche et actualités", cats:["tout","actualites"],
      url:function(q){return "https://fr.search.yahoo.com/search?p="+q;}},
     {name:"Wikipédia", letter:"W", color:"#475569", desc:"Pour tout apprendre", cats:["tout"],
      url:function(q){return "https://fr.wikipedia.org/w/index.php?search="+q;}},
-    {name:"YouTube", letter:"▶", color:"#ef4444", desc:"Vidéos de tous genres", cats:["videos","musique"],
+    {name:"YouTube", letter:"▶", color:"#dc2626", desc:"Vidéos de tous genres", cats:["videos","musique"],
      url:function(q){return "https://www.youtube.com/results?search_query="+q;}},
-    {name:"Google Vidéos", letter:"V", color:"#dc2626", desc:"Vidéos sur tout le Web", cats:["videos"],
+    {name:"Google Vidéos", letter:"V", color:"#1d4ed8", desc:"Vidéos sur tout le Web", cats:["videos"],
      url:function(q){return "https://www.google.com/search?tbm=vid&q="+q+"&hl=fr";}},
-    {name:"Google Images", letter:"I", color:"#ec4899", desc:"Photos et illustrations", cats:["images"],
+    {name:"Google Images", letter:"I", color:"#0284c7", desc:"Photos et illustrations", cats:["images"],
      url:function(q){return "https://www.google.com/search?tbm=isch&q="+q+"&hl=fr";}},
-    {name:"Bing Images", letter:"I", color:"#0891b2", desc:"Images avec filtres", cats:["images"],
+    {name:"Bing Images", letter:"I", color:"#0ea5e9", desc:"Images avec filtres", cats:["images"],
      url:function(q){return "https://www.bing.com/images/search?q="+q;}},
-    {name:"Google Actualités", letter:"N", color:"#f59e0b", desc:"Ce qui se passe maintenant", cats:["actualites"],
+    {name:"Google Actualités", letter:"N", color:"#d97706", desc:"Ce qui se passe maintenant", cats:["actualites"],
      url:function(q){return "https://news.google.com/search?q="+q+"&hl=fr&gl=FR&ceid=FR:fr";}},
-    {name:"Google Maps", letter:"M", color:"#16a34a", desc:"Lieux, itinéraires et adresses", cats:["cartes"],
+    {name:"Google Maps", letter:"M", color:"#15803d", desc:"Lieux, itinéraires et adresses", cats:["cartes"],
      url:function(q){return "https://www.google.com/maps/search/"+q;}},
-    {name:"OpenStreetMap", letter:"O", color:"#65a30d", desc:"Carte libre du monde", cats:["cartes"],
+    {name:"OpenStreetMap", letter:"O", color:"#0f766e", desc:"Carte libre du monde", cats:["cartes"],
      url:function(q){return "https://www.openstreetmap.org/search?query="+q;}},
-    {name:"Google Shopping", letter:"C", color:"#9333ea", desc:"Comparer les prix", cats:["achats"],
+    {name:"Google Shopping", letter:"C", color:"#1e3a8a", desc:"Comparer les prix", cats:["achats"],
      url:function(q){return "https://www.google.com/search?tbm=shop&q="+q+"&hl=fr";}},
-    {name:"Amazon", letter:"a", color:"#f59e0b", desc:"Acheter en ligne", cats:["achats"],
+    {name:"Amazon", letter:"a", color:"#334155", desc:"Acheter en ligne", cats:["achats"],
      url:function(q){return "https://www.amazon.fr/s?k="+q;}},
-    {name:"Spotify", letter:"S", color:"#1db954", desc:"Musique et podcasts", cats:["musique"],
+    {name:"Spotify", letter:"S", color:"#0369a1", desc:"Musique et podcasts", cats:["musique"],
      url:function(q){return "https://open.spotify.com/search/"+q;}},
-    {name:"Recettes Google", letter:"R", color:"#ea580c", desc:"Recettes étape par étape", cats:["recettes"],
+    {name:"Recettes Google", letter:"R", color:"#1d4ed8", desc:"Recettes étape par étape", cats:["recettes"],
      url:function(q){return "https://www.google.com/search?q="+encodeURIComponent("recette ")+q+"&hl=fr";}},
-    {name:"Marmiton", letter:"M", color:"#dc2626", desc:"Recettes de cuisine", cats:["recettes"],
+    {name:"Marmiton", letter:"M", color:"#334155", desc:"Recettes de cuisine", cats:["recettes"],
      url:function(q){return "https://www.marmiton.org/recettes/recherche.aspx?aqt="+q;}},
     {name:"Traducteur", letter:"文", color:"#2563eb", desc:"Traduire votre recherche", cats:["tout"],
      url:function(q){return "https://translate.google.com/?sl=auto&tl=fr&text="+q+"&op=translate";}}
@@ -337,12 +347,12 @@ footer .heart{color:var(--red)}
   ];
 
   var SHORTCUTS = [
-    {name:"YouTube", letter:"▶", color:"#ef4444", url:"https://www.youtube.com"},
-    {name:"Cartes", letter:"M", color:"#16a34a", url:"https://www.google.com/maps"},
-    {name:"Actualités", letter:"N", color:"#f59e0b", url:"https://news.google.com/?hl=fr&gl=FR&ceid=FR:fr"},
+    {name:"YouTube", letter:"▶", color:"#dc2626", url:"https://www.youtube.com"},
+    {name:"Cartes", letter:"M", color:"#15803d", url:"https://www.google.com/maps"},
+    {name:"Actualités", letter:"N", color:"#d97706", url:"https://news.google.com/?hl=fr&gl=FR&ceid=FR:fr"},
     {name:"Wikipédia", letter:"W", color:"#475569", url:"https://fr.wikipedia.org"},
-    {name:"Traducteur", letter:"文", color:"#2563eb", url:"https://translate.google.com"},
-    {name:"Météo", letter:"☀", color:"#0891b2", url:"https://www.google.com/search?q=meteo+aujourd+hui&hl=fr"}
+    {name:"Traducteur", letter:"文", color:"#1d4ed8", url:"https://translate.google.com"},
+    {name:"Météo", letter:"☀", color:"#0284c7", url:"https://www.google.com/search?q=meteo+aujourd+hui&hl=fr"}
   ];
 
   var input = document.getElementById("q");
